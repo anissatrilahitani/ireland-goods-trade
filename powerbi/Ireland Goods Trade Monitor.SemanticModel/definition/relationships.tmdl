@@ -1,0 +1,32 @@
+relationship 0ec85003-4007-4d99-9db7-f5cf6f2a4fda
+	fromColumn: FactArea.Date
+	toColumn: DimDate.Date
+
+relationship 2eea2aec-6676-4010-9241-a2390bc63af8
+	fromColumn: FactArea.'Commodity Code'
+	toColumn: DimCommodity.'Commodity Code'
+
+relationship a35978dc-1818-43a4-a4c1-10e737a56e93
+	fromColumn: FactArea.'Area Code'
+	toColumn: DimArea.'Area Code'
+
+relationship 8586dba1-25d1-49f7-844d-d16b54ac23a6
+	fromColumn: FactCountry.Date
+	toColumn: DimDate.Date
+
+relationship 9494dd7a-7b9c-4fa6-a79c-8ca07b184204
+	fromColumn: FactCountry.'Country Code'
+	toColumn: DimCountry.'Country Code'
+
+relationship 6f0dbe77-7b22-4161-8c45-400f24786b03
+	fromColumn: FactPartner.Date
+	toColumn: DimDate.Date
+
+relationship 5905753a-5e6d-4cca-9b1e-9eccc552b06e
+	fromColumn: FactPartner.'Commodity Code'
+	toColumn: DimCommodity.'Commodity Code'
+
+relationship 77e37d6c-801c-45f3-99cd-4743fce3298c
+	fromColumn: FactPartner.'Country Code'
+	toColumn: DimCountry.'Country Code'
+

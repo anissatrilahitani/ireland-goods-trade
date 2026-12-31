@@ -1,0 +1,168 @@
+table 'Key Measures'
+	lineageTag: 6cdc4a90-f0ac-46fa-aec2-63fe8d643f66
+
+	measure 'Area Exports' = CALCULATE(SUM(FactArea[Value]), FactArea[Flow] = "Exports")
+		formatString: #,##0
+		lineageTag: 7aa2b82e-d07e-4a37-a985-ec938228fe17
+
+	measure 'Area Imports' = CALCULATE(SUM(FactArea[Value]), FactArea[Flow] = "Imports")
+		formatString: #,##0
+		lineageTag: 099a0c6b-dddf-46bf-ad06-86c6b71edb8d
+
+	measure 'Country Exports' = CALCULATE(SUM(FactCountry[Value]), FactCountry[Flow] = "Exports")
+		formatString: #,##0
+		lineageTag: 3e190dd0-6a68-43bf-9b63-017cd9b6a347
+
+	measure 'Partner Exports' = CALCULATE(SUM(FactPartner[Value]), FactPartner[Flow] = "Exports")
+		formatString: #,##0
+		lineageTag: d360938e-5791-4664-b0a6-c40a458c2eef
+
+	measure 'Latest Month' = MAX(DimDate[Date])
+		formatString: MMM yyyy
+		lineageTag: fbc3bf7c-1662-4c9f-9a79-95df1d635a4b
+
+	measure 'World Exports' = CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Commodity Code] = "101")
+		formatString: #,##0
+		lineageTag: a7c56a7f-8741-42e8-9288-2db97ba0df8e
+
+	measure 'World Imports' = CALCULATE([Area Imports], DimArea[Area Code] = "WORLD", DimCommodity[Commodity Code] = "101")
+		formatString: #,##0
+		lineageTag: d7e72794-b7ee-4ca2-b4ed-28721680ab0d
+
+	measure 'Trade Balance' = [World Exports] - [World Imports]
+		formatString: #,##0
+		lineageTag: b9e0b0c3-1bea-417e-8f0a-07dce07ae97b
+
+	measure 'Latest World Exports' =
+			VAR Latest = [Latest Month]
+			RETURN DIVIDE(CALCULATE([World Exports], DimDate[Date] = Latest), 1000000000)
+		formatString: 0.00
+		lineageTag: da39d3d9-9cf0-411f-bed7-b01e36d7b0ff
+
+	measure 'Latest World Imports' =
+			VAR Latest = [Latest Month]
+			RETURN DIVIDE(CALCULATE([World Imports], DimDate[Date] = Latest), 1000000000)
+		formatString: 0.00
+		lineageTag: 327c7190-5bec-4cf9-960b-e2f1a6114bd2
+
+	measure 'Latest Trade Balance' =
+			VAR Latest = [Latest Month]
+			RETURN DIVIDE(CALCULATE([Trade Balance], DimDate[Date] = Latest), 1000000000)
+		formatString: 0.00
+		lineageTag: 8dec4995-c013-4299-ba38-b4b7e57f08c3
+
+	measure 'Latest Export Change' =
+			VAR Latest = [Latest Month]
+			VAR CurrentValue = CALCULATE([World Exports], DimDate[Date] = Latest)
+			VAR PriorValue = CALCULATE([World Exports], DimDate[Date] = EDATE(Latest, -12))
+			RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: 81e316c8-25f1-428d-8795-6dd8f34d2a0e
+
+	measure 'Latest Pharma Exports' =
+			VAR Latest = [Latest Month]
+			RETURN DIVIDE(CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Commodity Code] = "6004", DimDate[Date] = Latest), 1000000000)
+		formatString: 0.00
+		lineageTag: ba1aa6c9-286b-4b6f-9e27-ece2a93563a2
+
+	measure 'Latest Pharma Share' = DIVIDE([Latest Pharma Exports], [Latest World Exports])
+		formatString: 0.0%
+		lineageTag: 2100910b-cd0d-4cb2-a1fd-0f9dd5a77ba8
+
+	measure 'Latest US Exports' =
+			VAR Latest = [Latest Month]
+			RETURN DIVIDE(CALCULATE([Country Exports], DimCountry[Country Code] = "US", DimDate[Date] = Latest), 1000000000)
+		formatString: 0.00
+		lineageTag: 3a276852-7f82-487d-99b5-813a6fb47da9
+
+	measure 'YTD World Exports' =
+			VAR LatestDate = [Latest Month]
+			VAR StartDate = DATE(YEAR(LatestDate), 1, 1)
+			RETURN DIVIDE(CALCULATE([World Exports], DimDate[Date] >= StartDate, DimDate[Date] <= LatestDate), 1000000000)
+		formatString: 0.00
+		lineageTag: 04984267-2574-473e-82cc-12599bc7bbd2
+
+	measure 'YTD Export Change' =
+			VAR LatestDate = [Latest Month]
+			VAR StartDate = DATE(YEAR(LatestDate), 1, 1)
+			VAR CurrentValue = CALCULATE([World Exports], DimDate[Date] >= StartDate, DimDate[Date] <= LatestDate)
+			VAR PriorValue = CALCULATE([World Exports], DimDate[Date] >= EDATE(StartDate, -12), DimDate[Date] <= EDATE(LatestDate, -12))
+			RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: 487a9717-8b3c-42a4-a6c2-c66da09044d1
+
+	measure 'YTD Pharma Change' =
+			VAR LatestDate = [Latest Month]
+			VAR StartDate = DATE(YEAR(LatestDate), 1, 1)
+			VAR CurrentValue = CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Commodity Code] = "6004", DimDate[Date] >= StartDate, DimDate[Date] <= LatestDate)
+			VAR PriorValue = CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Commodity Code] = "6004", DimDate[Date] >= EDATE(StartDate, -12), DimDate[Date] <= EDATE(LatestDate, -12))
+			RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: a73e192e-17b9-4350-9e62-52f322023f55
+
+	measure 'YTD US Change' =
+			VAR LatestDate = [Latest Month]
+			VAR StartDate = DATE(YEAR(LatestDate), 1, 1)
+			VAR CurrentValue = CALCULATE([Country Exports], DimCountry[Country Code] = "US", DimDate[Date] >= StartDate, DimDate[Date] <= LatestDate)
+			VAR PriorValue = CALCULATE([Country Exports], DimCountry[Country Code] = "US", DimDate[Date] >= EDATE(StartDate, -12), DimDate[Date] <= EDATE(LatestDate, -12))
+			RETURN DIVIDE(CurrentValue - PriorValue, PriorValue)
+		formatString: 0.0%
+		lineageTag: b52479d7-a6c1-4a5f-8f28-393ba91c36f7
+
+	measure 'World Product Exports' = CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Is Total] = FALSE())
+		formatString: #,##0
+		lineageTag: 04ce4668-7d7f-48a7-b4cf-f2d7a17931c3
+
+	measure 'Latest Product Exports' =
+			VAR Latest = [Latest Month]
+			RETURN CALCULATE([World Product Exports], DimDate[Date] = Latest)
+		formatString: #,##0
+		lineageTag: 14f4f8f3-e5ac-4ae4-9c50-ce8a2788cb12
+
+	measure 'Latest Area Exports' =
+			VAR Latest = [Latest Month]
+			RETURN CALCULATE([Area Exports], DimCommodity[Commodity Code] = "101", DimDate[Date] = Latest)
+		formatString: #,##0
+		lineageTag: a6988be2-2051-46b9-bb80-f6867e873690
+
+	measure 'Headline Product Exports' = CALCULATE([Area Exports], DimArea[Area Code] = "WORLD", DimCommodity[Is Headline] = TRUE())
+		formatString: #,##0
+		lineageTag: 6d1f5d80-1533-4b17-978b-08a44c3f8a02
+
+	measure 'Latest Country Exports' =
+			VAR Latest = [Latest Month]
+			RETURN CALCULATE([Country Exports], DimDate[Date] = Latest)
+		formatString: #,##0
+		lineageTag: 6205370c-7565-48a8-9abf-3826dde0ba15
+
+	measure 'Latest Pharma Partner Exports' =
+			VAR Latest = [Latest Month]
+			RETURN CALCULATE([Partner Exports], DimCommodity[Commodity Code] = "6004", DimDate[Date] = Latest)
+		formatString: #,##0
+		lineageTag: 6989623a-a9b9-45da-aa70-9bb73dc71e32
+
+	measure 'Area Exports bn' = DIVIDE([World Exports], 1000000000)
+		formatString: 0.00
+		lineageTag: 89d44828-8014-4f24-916b-f95d13b6a01e
+
+	measure 'Area Imports bn' = DIVIDE([World Imports], 1000000000)
+		formatString: 0.00
+		lineageTag: 3b55945f-de7e-4cb9-a72f-0e9beba6d7cc
+
+	measure 'Headline Exports bn' = DIVIDE([Headline Product Exports], 1000000000)
+		formatString: 0.00
+		lineageTag: ef52d4b7-fb48-433e-82d2-147f653b6023
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 3837de23-fb96-498a-9971-1c0bde7f7220
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table({"Placeholder"}, {{1}})
+

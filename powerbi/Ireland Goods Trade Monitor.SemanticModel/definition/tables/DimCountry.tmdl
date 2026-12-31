@@ -1,0 +1,32 @@
+table DimCountry
+	lineageTag: bf69a535-677a-4708-9d22-372c156f91e0
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 82a2b974-054e-4b6e-ae1c-fdf56cd557a4
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 8ebd99ef-2093-4dfd-8da7-20b73adaad46
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/Anissa Tri Lahitani/OneDrive/Dokumen/My Portofolio/ireland-goods-trade/data/powerbi/dim_country.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"country_code", type text}, {"country", type text}}, "en-IE")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

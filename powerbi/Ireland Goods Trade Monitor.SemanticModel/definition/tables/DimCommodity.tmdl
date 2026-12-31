@@ -1,0 +1,66 @@
+table DimCommodity
+	lineageTag: 7578e5be-7eee-4ede-aa17-912c67a1952d
+
+	column 'Commodity Code'
+		dataType: string
+		lineageTag: e1fe1b43-d3d2-4c06-afe7-fe4362bc2b34
+		summarizeBy: none
+		sourceColumn: commodity_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commodity
+		dataType: string
+		lineageTag: 104a6ebc-4c6e-4e1e-b239-1b5e903109f8
+		summarizeBy: none
+		sourceColumn: commodity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Section Code'
+		dataType: string
+		isHidden
+		lineageTag: 2a3fbab0-1196-431e-9b19-f67f2b633a36
+		summarizeBy: none
+		sourceColumn: section_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		lineageTag: f5241ff3-c47e-4736-9097-74753d90d03d
+		summarizeBy: none
+		sourceColumn: section
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Total'
+		dataType: boolean
+		isHidden
+		lineageTag: 4f646da5-1f87-4ada-8e48-56aa5873f82d
+		summarizeBy: none
+		sourceColumn: is_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Headline'
+		dataType: boolean
+		isHidden
+		lineageTag: 450a96a6-4022-43a0-97c2-5a403adb0ab3
+		summarizeBy: none
+		sourceColumn: is_headline
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCommodity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/Anissa Tri Lahitani/OneDrive/Dokumen/My Portofolio/ireland-goods-trade/data/powerbi/dim_commodity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"commodity_code", type text}, {"commodity", type text}, {"section_code", type text}, {"section", type text}, {"is_total", type logical}, {"is_headline", type logical}}, "en-IE")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

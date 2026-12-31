@@ -1,0 +1,25 @@
+model Model
+	culture: en-IE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimDate", "DimCommodity", "DimArea", "DimCountry", "FactArea", "FactCountry", "FactPartner", "Key Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimDate
+ref table DimCommodity
+ref table DimArea
+ref table DimCountry
+ref table FactArea
+ref table FactCountry
+ref table FactPartner
+ref table 'Key Measures'
+
+ref cultureInfo en-IE
+

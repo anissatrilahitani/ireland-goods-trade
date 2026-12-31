@@ -1,0 +1,67 @@
+commodity_code,commodity,section_code,section,is_total,is_headline
+10,Commodities and transactions n.e.s. (9),9,Other,False,False
+1001,Live animals except fish etc. (00),0,Food and live animals,False,False
+1002,Meat and meat preparations (01),0,Food and live animals,False,False
+1003,Dairy products and birds eggs (02),0,Food and live animals,False,False
+1004,"Fish, crustaceans, molluscs and preparations thereof (03)",0,Food and live animals,False,False
+1005,Cereals and cereal preparations (04),0,Food and live animals,False,False
+1006,Vegetables and fruit (05),0,Food and live animals,False,False
+1007,"Sugar, sugar preparations and honey (06)",0,Food and live animals,False,False
+1008,"Coffee, tea, cocoa, spices and manufactures thereof (07)",0,Food and live animals,False,False
+1009,"Feeding stuffs for animals, excluding unmilled cereals (08)",0,Food and live animals,False,False
+101,Total merchandise trade (0 - 9),0,Total,True,False
+1010,Miscellaneous edible products and preparations (09),0,Food and live animals,False,False
+12,Unclassified estimates,9,Other,False,False
+2001,Beverages (11),1,Beverages and tobacco,False,False
+2002,Tobacco and tobacco manufactures (12),1,Beverages and tobacco,False,False
+3001,"Hides, skins and furskins, raw (21)",2,Crude materials,False,False
+3002,Oilseeds and oleaginous fruit (22),2,Crude materials,False,False
+3003,"Crude rubber, including synthetic and reclaimed rubber (23)",2,Crude materials,False,False
+3004,Cork and wood (24),2,Crude materials,False,False
+3005,Pulp and waste paper (25),2,Crude materials,False,False
+3006,"Textile fibres, excluding wool tops, and their wastes (26)",2,Crude materials,False,False
+3007,"Crude fertilisers and minerals, excluding coal, petroleum etc. (27)",2,Crude materials,False,False
+3008,Metalliferous ores and metal scrap (28),2,Crude materials,False,False
+3009,"Crude animal and vegetable materials, n.e.s. (29)",2,Crude materials,False,False
+4001,"Coal, coke and briquettes (32)",3,Mineral fuels,False,False
+4002,"Petroleum, petroleum products and related materials (33)",3,Mineral fuels,False,False
+4003,"Gas, natural and manufactured (34)",3,Mineral fuels,False,False
+4004,Electric current (35),3,Mineral fuels,False,False
+5001,Animal oils and fats (41),4,Animal and vegetable oils,False,False
+5002,Fixed vegetable oils and fats (42),4,Animal and vegetable oils,False,False
+5003,"Animal and vegetable oils and fats, processed, and waxes (43)",4,Animal and vegetable oils,False,False
+6001,Organic chemicals (51),5,Chemicals and related products,False,True
+6002,Inorganic chemicals (52),5,Chemicals and related products,False,False
+6003,"Dyeing, tanning and colouring materials (53)",5,Chemicals and related products,False,False
+6004,Medicinal and pharmaceutical products (54),5,Chemicals and related products,False,True
+6005,"Essential oils, perfume materials, toilet preparations etc. (55)",5,Chemicals and related products,False,False
+6006,"Fertilisers, manufactured (56)",5,Chemicals and related products,False,False
+6007,Plastics in primary forms (57),5,Chemicals and related products,False,False
+6008,Plastics in non-primary forms (58),5,Chemicals and related products,False,False
+6009,"Chemical materials and products, n.e.s. (59)",5,Chemicals and related products,False,False
+7001,"Leather, leather manufactures and dressed furskins (61)",6,Manufactured goods,False,False
+7002,"Rubber manufactures, n.e.s. (62)",6,Manufactured goods,False,False
+7003,"Cork and wood manufactures, excluding furniture (63)",6,Manufactured goods,False,False
+7004,"Paper, paperboard and articles of paper pulp, paper etc. (64)",6,Manufactured goods,False,False
+7005,"Textile yarn, fabrics, made-up articles and related products (65)",6,Manufactured goods,False,False
+7006,"Non-metallic mineral manufactures, n.e.s. (66)",6,Manufactured goods,False,False
+7007,Iron and steel (67),6,Manufactured goods,False,False
+7008,Non-ferrous metals (68),6,Manufactured goods,False,False
+7009,"Manufactures of metal, n.e.s. (69)",6,Manufactured goods,False,False
+8001,Power generating machinery and equipment (71),7,Machinery and transport equipment,False,False
+8002,Machinery specialised for particular industries (72),7,Machinery and transport equipment,False,False
+8003,Metalworking machinery (73),7,Machinery and transport equipment,False,False
+8004,"General industrial machinery and parts, n.e.s. (74)",7,Machinery and transport equipment,False,False
+8005,Office machines and automatic data processing equipment (75),7,Machinery and transport equipment,False,True
+8006,"Telecommunications and sound recording, reproducing equipment (76)",7,Machinery and transport equipment,False,False
+8007,"Electrical machinery, appliances etc., n.e.s. (77)",7,Machinery and transport equipment,False,False
+8008,Road vehicles (78),7,Machinery and transport equipment,False,False
+8009,Other transport equipment (79),7,Machinery and transport equipment,False,False
+9001,Prefab buildings; plumbing and electrical fixtures and fittings (81),8,Miscellaneous manufactured articles,False,False
+9002,Furniture and parts thereof (82),8,Miscellaneous manufactured articles,False,False
+9003,"Travel goods, handbags and similar containers (83)",8,Miscellaneous manufactured articles,False,False
+9004,Articles of apparel and clothing accessories (84),8,Miscellaneous manufactured articles,False,False
+9005,Footwear (85),8,Miscellaneous manufactured articles,False,False
+9006,"Professional, scientific and controlling apparatus (87)",8,Miscellaneous manufactured articles,False,False
+9007,"Photographic apparatus, optical goods, watches and clocks (88)",8,Miscellaneous manufactured articles,False,False
+9008,"Miscellaneous manufactured articles, n.e.s. (89)",8,Miscellaneous manufactured articles,False,False

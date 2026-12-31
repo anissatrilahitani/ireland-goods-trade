@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Ireland Goods Trade Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "abda7f93-38b3-41a1-b92a-9c189a4d21c5"
+  }
+}

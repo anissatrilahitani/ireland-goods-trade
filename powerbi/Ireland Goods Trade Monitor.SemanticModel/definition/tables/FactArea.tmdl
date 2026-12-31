@@ -1,0 +1,62 @@
+table FactArea
+	lineageTag: 37d935e7-d7b4-4f42-b864-57cdcc02372d
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 41bbd51d-9e5d-4f4d-84f6-8b0e4d958e41
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Commodity Code'
+		dataType: string
+		isHidden
+		lineageTag: 663cd6db-86c6-4169-b597-a1f63889e92e
+		summarizeBy: none
+		sourceColumn: commodity_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Code'
+		dataType: string
+		isHidden
+		lineageTag: da6bb8a6-9b3c-4471-827a-b90faebe8667
+		summarizeBy: none
+		sourceColumn: area_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flow
+		dataType: string
+		lineageTag: 3ce86c3c-e103-4fe9-9e56-25a6f6d4026e
+		summarizeBy: none
+		sourceColumn: flow
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		formatString: #,##0
+		lineageTag: 967da524-05a2-44ac-951b-71bfe56066fb
+		summarizeBy: none
+		sourceColumn: value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactArea = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:/Users/Anissa Tri Lahitani/OneDrive/Dokumen/My Portofolio/ireland-goods-trade/data/powerbi/fact_area.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"commodity_code", type text}, {"area_code", type text}, {"flow", type text}, {"value_eur", type number}}, "en-IE")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
