@@ -1,6 +1,7 @@
 data/raw/
 data/processed/*.duckdb
 outputs/screenshots/
+outputs/*.png
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 **/.pbi/editorSettings.json
