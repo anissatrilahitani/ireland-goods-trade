@@ -24,7 +24,7 @@ Which products and countries drive Ireland's goods exports, and how large is the
 3. Check the headline month and products with `sql/02_analysis.sql`.
 4. Validate the October figures and export Power BI files with `scripts/build_analysis.py`.
 5. Build the Power BI project with `scripts/build_powerbi.py`.
-6. Read the decision memo in `memo/decision-memo.md`.
+6. Read the decision memo in `memo/decision-memo.md` and the briefing in `memo/ireland-goods-trade-briefing.pdf`.
 
 Values in the CSO files are euro thousand. The cleaned tables store euro. Year-to-date means January to October. Chemicals are the sum of SITC divisions 51 to 59. Machinery and transport equipment are the sum of divisions 71 to 79. CSO revises recent months, so this project uses the current tables, not an earlier published vintage.
 
@@ -39,10 +39,13 @@ January to October 2026 is a different picture. Goods exports were €174.18bn, 
 ## Products
 
 - Power BI project: `powerbi/Ireland Goods Trade Monitor.pbip`
+- Briefing PDF: `memo/ireland-goods-trade-briefing.pdf`
 - Memo: `memo/decision-memo.md`
 - Validated headlines: `outputs/summary.json`
 
 The report has four pages: Overview, Products, Destinations, and Methods.
+
+The briefing PDF is rebuilt with `python scripts/build_pdf.py` after the report page images are saved in `outputs/screenshots/`.
 
 ## Rebuild
 
